@@ -1,0 +1,148 @@
+:root{
+      --navy:#141f48;           /* azul marino principal */
+      --navy-2:#0e1a3a;         /* azul más oscuro para franjas */
+      --accent:#2a4c9a;         /* acento */
+      --ink:#1a1a1a;            /* texto principal */
+      --muted:#697083;          /* texto secundario */
+      --paper:#ffffff;          /* fondo tarjetas */
+      --bg:#f5f6fb;             /* fondo página */
+      --border:#e7e9f2;         /* bordes sutiles */
+      --shadow: 0 10px 24px rgba(16,24,40,.10), 0 2px 4px rgba(16,24,40,.06);
+    }
+
+    *{ 
+      box-sizing:border-box;
+     }
+
+    html{ 
+      scroll-behavior:smooth;
+     }
+
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink); background:var(--bg);
+    }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:1000; backdrop-filter:saturate(1.2) blur(6px);
+      background:rgba(255,255,255,.8); border-bottom:1px solid var(--border);
+    }
+
+    header .barra_nav{
+      max-width:1200px;
+      margin:0 auto;
+      padding:18px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{ 
+      font-weight:700;
+      font-size:28px;
+      letter-spacing:.2px;
+      color:var(--navy);
+    }
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:28px;
+      padding:0;
+      margin:0;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--navy);
+      font-weight:600;
+      font-size:14px;
+      letter-spacing:.4px;
+      text-transform:uppercase; }
+
+    nav a:hover{
+      color:var(--accent);
+    }
+
+    /* Hero con imagen técnica azul */
+    .seccion_info{
+      background: linear-gradient(180deg, rgba(9,22,74,.70), rgba(9,22,74,.70)), url('https://images.unsplash.com/photo-1472157592780-9f3d9c4a3be1?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover; background-position:center; color:#fff; padding:80px 0 60px;
+    }
+
+    .contenedor_info{
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 24px;
+    }
+
+    /* Tarjeta principal con foto e info a dos columnas */
+    .card{
+      display:grid; grid-template-columns: 520px 1fr; gap:0; background:var(--paper); color:var(--ink);
+      border-radius:6px; overflow:hidden; box-shadow:var(--shadow);
+    }
+    .card-foto{ position:relative; }
+    .card-foto img{ display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(100%); }
+    .card-info{ padding:40px 48px; }
+    .card-info h1{ margin:0 0 6px; font-size:38px; color:var(--navy); }
+    .tagline{ color:var(--accent); font-weight:700; letter-spacing:.6px; text-transform:uppercase; margin-bottom:26px; }
+    .info-row{ display:grid; grid-template-columns: 160px 1fr; gap:12px 18px; }
+    .info-row dt{ font-weight:700; color:var(--navy); }
+    .info-row dd{ margin:0; color:#2b2f3a; }
+
+    /* Franja de redes */
+    .social-strip{ background:var(--navy-2); padding:18px 24px; display:flex; align-items:center; gap:18px; }
+    .social-strip .spacer{ flex:1; }
+    .social a{ display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); }
+    .social a:hover{ background:rgba(255,255,255,.16); }
+    .social svg{ width:18px; height:18px; fill:#fff; }
+
+    /* Secciones */
+    main{ max-width:1200px; margin:40px auto 80px; padding:0 24px; }
+    section{ background:var(--paper); border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow); margin-bottom:28px; overflow:hidden; }
+    .section-head{ padding:22px 28px; background:#f7f8fc; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; }
+    .section-head h2{ margin:0; font-size:20px; color:var(--navy); letter-spacing:.3px; text-transform:uppercase; }
+    .section-body{ padding:26px 28px; }
+
+    /* Experiencia / Formación listados */
+    .timeline{ display:grid; gap:22px; }
+    .item{ display:grid; grid-template-columns: 1fr auto; gap:8px; }
+    .item h3{ margin:0; font-size:18px; color:var(--ink); }
+    .item .meta{ color:var(--muted); font-size:14px; }
+    .item p{ margin:8px 0 0; color:#3a3f4f; }
+
+    /* Aptitudes (chips) */
+    .chips{ display:flex; flex-wrap:wrap; gap:10px; }
+    .chip{ padding:8px 12px; border-radius:999px; background:#e9ecf7; border:1px solid #d9def2; font-weight:600; font-size:14px; color:#2b3b88; }
+
+    /* Áreas de práctica (grid) */
+    .grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+    .card-mini{ border:1px solid var(--border); border-radius:10px; padding:18px; background:#fbfcff; }
+    .card-mini h4{ margin:0 0 6px; color:var(--navy); }
+    .card-mini p{ margin:0; color:#42495b; }
+
+    /* Contacto */
+    .contact-wrap{ display:grid; grid-template-columns:1.1fr .9fr; gap:24px; }
+    .contact-info{ border:1px dashed var(--border); border-radius:8px; padding:18px; }
+    .contact-info h3{ margin:4px 0 12px; color:var(--navy); }
+    .contact-info p{ margin:6px 0; color:#3a3f4f; }
+    .contact-cta{ display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, var(--navy), #2b3ea8); border-radius:10px; padding:28px; color:#fff; text-align:center; }
+    .btn{ display:inline-block; margin-top:12px; padding:12px 18px; border-radius:10px; background:#fff; color:var(--navy); text-decoration:none; font-weight:700; border:1px solid rgba(0,0,0,.06); }
+    .btn:hover{ filter:brightness(.96); }
+
+    /* Footer */
+    footer{ background:var(--navy-2); color:#cfd6ff; padding:26px 24px; text-align:center; }
+
+    /* Responsivo */
+    @media (max-width: 980px){
+      .card{ grid-template-columns: 1fr; }
+      .card-foto{ height:340px; }
+      .info-row{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: 1fr 1fr; }
+      .contact-wrap{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px){
+      nav ul{ gap:14px; }
+      .seccion_info{ padding:60px 0 40px; }
+      .social-strip{ justify-content:center; }
+      .grid{ grid-template-columns: 1fr; }
+    }
